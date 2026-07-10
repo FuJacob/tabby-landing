@@ -17,7 +17,13 @@ const DESCRIPTION =
 const DATE = "2026-06-21";
 
 export const dynamic = "force-static";
-export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH });
+export const metadata: Metadata = pageMeta({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+  publishedTime: DATE,
+  modifiedTime: DATE,
+});
 
 export default function CotypistMigrationGuidePage() {
   return (
@@ -26,6 +32,7 @@ export default function CotypistMigrationGuidePage() {
       title="switch from Cotypist to Cotabby without breaking your flow"
       description="Install and test Cotabby alongside your current setup, then switch one app at a time. The process takes about ten minutes plus any local model download."
       updatedAt="June 21, 2026"
+      updatedAtIso={DATE}
       readingTime="6 minute read"
     >
       <ArticleJsonLd path={PATH} headline={TITLE} description={DESCRIPTION} datePublished={DATE} dateModified={DATE} />

@@ -17,7 +17,13 @@ const DESCRIPTION =
 const DATE = "2026-06-21";
 
 export const dynamic = "force-static";
-export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH });
+export const metadata: Metadata = pageMeta({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+  publishedTime: DATE,
+  modifiedTime: DATE,
+});
 
 export default function AppleIntelligenceAutocompletePage() {
   return (
@@ -26,6 +32,7 @@ export default function AppleIntelligenceAutocompletePage() {
       title="use Apple Intelligence as system-wide autocomplete"
       description="Cotabby connects Apple's on-device Foundation Models runtime to editable fields across macOS, without requiring a separate model download or cloud API key."
       updatedAt="June 21, 2026"
+      updatedAtIso={DATE}
       readingTime="5 minute read"
     >
       <ArticleJsonLd path={PATH} headline={TITLE} description={DESCRIPTION} datePublished={DATE} dateModified={DATE} />

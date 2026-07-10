@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME } from "@/app/lib/site";
+import { CREATOR, SITE_NAME } from "@/app/lib/site";
 
 /**
  * Per-route metadata for sub-pages. Sets an explicit canonical + `og:url` for
@@ -16,20 +16,43 @@ export function pageMeta({
   title,
   description,
   path,
+  publishedTime,
+  modifiedTime,
 }: {
   title: string;
   description?: string;
   path: string;
+  publishedTime?: string;
+  modifiedTime?: string;
 }): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: {
-      type: "website",
-      siteName: SITE_NAME,
-      locale: "en_US",
-      url: path,
+    openGraph: publishedTime
+      ? {
+          type: "article",
+          siteName: SITE_NAME,
+          locale: "en_US",
+          url: path,
+          title,
+          description,
+          publishedTime,
+          modifiedTime: modifiedTime ?? publishedTime,
+          authors: [CREATOR.linkedin],
+        }
+      : {
+          type: "website",
+          siteName: SITE_NAME,
+          locale: "en_US",
+          url: path,
+          title,
+          description,
+        },
+    twitter: {
+      card: "summary_large_image",
+      site: CREATOR.xHandle,
+      creator: CREATOR.xHandle,
       title,
       description,
     },

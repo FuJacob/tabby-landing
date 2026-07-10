@@ -19,6 +19,7 @@ const TITLE = "Cotypist Alternative for Mac: Cotabby vs Cotypist";
 const DESCRIPTION =
   "Compare Cotabby and Cotypist on pricing, privacy, models, limits, and macOS support. Cotabby is free, open source, and runs on-device.";
 const PUBLISHED = "2026-06-21";
+const MODIFIED = "2026-07-10";
 
 export const dynamic = "force-static";
 
@@ -26,12 +27,14 @@ export const metadata: Metadata = pageMeta({
   title: TITLE,
   description: DESCRIPTION,
   path: PATH,
+  publishedTime: PUBLISHED,
+  modifiedTime: MODIFIED,
 });
 
 const COMPARISON_ROWS = [
   ["Price", "Free", "Free, Plus, or Pro subscription"],
   ["Completion limit", "Unlimited", "100 completed words/day on Free; unlimited on paid plans"],
-  ["Source code", "Public under AGPL-3.0", "App source is not public"],
+  ["Source code", "Public under AGPL-3.0", "No official public source repository"],
   ["Processing", "On-device", "On-device"],
   ["Apple Intelligence", "Supported on compatible Macs", "Not listed as an engine"],
   ["Local models", "Choose a GGUF model", "Curated model catalog by plan"],
@@ -46,8 +49,9 @@ export default function CotypistAlternativePage() {
     <ContentPageShell
       eyebrow="Product comparison"
       title="a free, open-source Cotypist alternative for Mac"
-      description="Cotabby and Cotypist both add local AI autocomplete across macOS. The main difference is the model: Cotabby is community-owned software with no subscription or daily completion cap."
-      updatedAt="June 21, 2026"
+      description="Cotabby and Cotypist both add local AI autocomplete across macOS. The main difference is the model: Cotabby is open-source software with no subscription or daily completion cap."
+      updatedAt="July 10, 2026"
+      updatedAtIso={MODIFIED}
       readingTime="9 minute read"
     >
       <ArticleJsonLd
@@ -55,7 +59,7 @@ export default function CotypistAlternativePage() {
         headline={TITLE}
         description={DESCRIPTION}
         datePublished={PUBLISHED}
-        dateModified={PUBLISHED}
+        dateModified={MODIFIED}
       />
 
       <ArticleSection id="quick-answer" title="the short answer">
@@ -83,7 +87,7 @@ export default function CotypistAlternativePage() {
       <ArticleSection
         id="comparison"
         title="Cotabby vs Cotypist"
-        intro="Product and plan details verified June 21, 2026."
+        intro="Product and plan details verified July 10, 2026."
       >
         <div className="mb-7 grid grid-cols-2 gap-5 sm:max-w-md">
           <div className="flex items-center gap-3">

@@ -17,7 +17,13 @@ const DESCRIPTION =
 const DATE = "2026-06-21";
 
 export const dynamic = "force-static";
-export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH });
+export const metadata: Metadata = pageMeta({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+  publishedTime: DATE,
+  modifiedTime: DATE,
+});
 
 const APP_GROUPS = [
   {
@@ -54,6 +60,7 @@ export default function MacAppCompatibilityPage() {
       title="where Cotabby autocomplete works on macOS"
       description="Cotabby works through the macOS accessibility system rather than an extension for each app. Standard text fields are the most reliable; custom web editors can expose different behavior."
       updatedAt="June 21, 2026"
+      updatedAtIso={DATE}
       readingTime="6 minute read"
     >
       <ArticleJsonLd path={PATH} headline={TITLE} description={DESCRIPTION} datePublished={DATE} dateModified={DATE} />

@@ -5,7 +5,7 @@ import { DownloadButton } from "@/app/components/ui/download-button";
 import { IconTile } from "@/app/components/ui/icon-tile";
 import { AppleIcon } from "@/app/components/ui/icons";
 import { TabbyButton } from "@/app/components/ui/tabby-button";
-import { GITHUB_URL, SUPPORT_EMAIL } from "@/app/lib/site";
+import { CREATOR, GITHUB_URL, SUPPORT_EMAIL } from "@/app/lib/site";
 
 const RESOURCE_LINKS = [
   { href: "/cotypist-alternative", label: "Cotabby vs Cotypist" },
@@ -19,6 +19,7 @@ type ContentPageShellProps = {
   title: string;
   description: string;
   updatedAt: string;
+  updatedAtIso: string;
   readingTime: string;
   children: ReactNode;
 };
@@ -28,6 +29,7 @@ export function ContentPageShell({
   title,
   description,
   updatedAt,
+  updatedAtIso,
   readingTime,
   children,
 }: ContentPageShellProps) {
@@ -77,7 +79,16 @@ export function ContentPageShell({
               {description}
             </p>
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
-              Updated {updatedAt} · {readingTime}
+              By{" "}
+              <a
+                href={CREATOR.linkedin}
+                target="_blank"
+                rel="author noopener noreferrer"
+                className="tabby-link"
+              >
+                {CREATOR.name}
+              </a>{" "}
+              · Updated <time dateTime={updatedAtIso}>{updatedAt}</time> · {readingTime}
             </p>
           </div>
         </header>

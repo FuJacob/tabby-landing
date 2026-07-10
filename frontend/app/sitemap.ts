@@ -1,20 +1,18 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/app/lib/site";
 
-// Real content-change dates so `lastModified` carries signal instead of always
-// reporting the build time. The legal pages mirror the "LAST UPDATED" date
-// shown on the pages themselves; the homepage and release notes genuinely
-// change with each deploy, so they track the build date.
+// Real content-change dates so `lastModified` remains consistently accurate.
+// Omit it when a reliable significant-update date is not available.
 const LEGAL_UPDATED = "2026-05-20";
 const SEO_CONTENT_UPDATED = "2026-06-21";
+const HOME_UPDATED = "2026-07-10";
+const COTYPIST_CONTENT_UPDATED = "2026-07-10";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const buildDate = new Date();
-
   return [
     {
       url: SITE_URL,
-      lastModified: buildDate,
+      lastModified: HOME_UPDATED,
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -32,13 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/release-notes`,
-      lastModified: buildDate,
       changeFrequency: "weekly",
       priority: 0.6,
     },
     {
       url: `${SITE_URL}/cotypist-alternative`,
-      lastModified: SEO_CONTENT_UPDATED,
+      lastModified: COTYPIST_CONTENT_UPDATED,
       changeFrequency: "monthly",
       priority: 0.9,
     },

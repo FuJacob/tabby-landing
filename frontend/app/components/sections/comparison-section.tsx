@@ -33,7 +33,7 @@ type Feature = {
 
 // Shared capabilities first, then everything Cotypist's free plan leaves out -
 // so the Cotypist column visibly fills with X's from the middle down.
-// Cotypist free-plan parity verified 2026-06-07; re-check periodically.
+// Cotypist free-plan parity verified 2026-07-10; re-check periodically.
 const FEATURES: Feature[] = [
   { label: "Word-by-word acceptance", icon: Forward, cotypist: true },
   { label: "Emoji suggestions", icon: Smile, cotypist: true },
@@ -118,7 +118,7 @@ export function ComparisonSection() {
       <SectionHeading
         title="Cotabby vs Cotypist"
         titleSize="text-[2.4rem] sm:text-[4rem]"
-        subtitle="Everything Cotypist's free plan does — plus everything it leaves out."
+        subtitle="Compare what each app includes for free."
       />
 
       <ScaleIn className="relative mx-auto mt-14 max-w-3xl">

@@ -17,7 +17,13 @@ const DESCRIPTION =
 const DATE = "2026-06-21";
 
 export const dynamic = "force-static";
-export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH });
+export const metadata: Metadata = pageMeta({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+  publishedTime: DATE,
+  modifiedTime: DATE,
+});
 
 export default function SecurityPage() {
   return (
@@ -26,6 +32,7 @@ export default function SecurityPage() {
       title="what Cotabby reads, where it goes, and why"
       description="System-wide autocomplete needs access to the field where you type. Cotabby keeps generation local, does not include telemetry, and publishes its source so that behavior can be verified."
       updatedAt="June 21, 2026"
+      updatedAtIso={DATE}
       readingTime="7 minute read"
     >
       <ArticleJsonLd path={PATH} headline={TITLE} description={DESCRIPTION} datePublished={DATE} dateModified={DATE} />

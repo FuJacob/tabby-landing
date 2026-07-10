@@ -17,7 +17,13 @@ const DESCRIPTION =
 const DATE = "2026-06-21";
 
 export const dynamic = "force-static";
-export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH });
+export const metadata: Metadata = pageMeta({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+  publishedTime: DATE,
+  modifiedTime: DATE,
+});
 
 export default function AiAutocompleteMacPage() {
   return (
@@ -26,6 +32,7 @@ export default function AiAutocompleteMacPage() {
       title="AI autocomplete that works across your Mac"
       description="System-wide autocomplete predicts the next words inside the app you are already using. Cotabby runs those suggestions locally and keeps the writing workflow in place."
       updatedAt="June 21, 2026"
+      updatedAtIso={DATE}
       readingTime="7 minute read"
     >
       <ArticleJsonLd path={PATH} headline={TITLE} description={DESCRIPTION} datePublished={DATE} dateModified={DATE} />
@@ -55,7 +62,7 @@ export default function AiAutocompleteMacPage() {
           Compatibility is not identical in every editor. Some web apps build
           custom text controls that expose less information to macOS. Cotabby
           intentionally stays out of password fields and terminals. Check the{" "}
-          <TextLink href="/mac-app-compatibility">tested app compatibility page</TextLink>
+          <TextLink href="/mac-app-compatibility">app compatibility reference</TextLink>
           {" "}for current limitations.
         </p>
       </ArticleSection>

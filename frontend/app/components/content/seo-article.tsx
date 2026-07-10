@@ -25,9 +25,14 @@ export function ArticleJsonLd({
           "@type": "Article",
           headline,
           description,
+          image: `${SITE_URL}/opengraph-image.png`,
+          inLanguage: "en-US",
           datePublished,
           dateModified,
-          mainEntityOfPage: url,
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": url,
+          },
           author: {
             "@type": "Person",
             name: CREATOR.name,
