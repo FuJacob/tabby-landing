@@ -12,6 +12,20 @@ const nextConfig: NextConfig = {
     // default optimize list as of this version.
     optimizePackageImports: ["lucide-react"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/docs",
+        destination: "/help",
+        permanent: true,
+      },
+      {
+        source: "/docs/:path*",
+        destination: "/help/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

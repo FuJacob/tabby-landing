@@ -14,42 +14,60 @@ const PATH = "/mac-app-compatibility";
 const TITLE = "Cotabby Mac App Compatibility - Browsers, Mail, Slack";
 const DESCRIPTION =
   "See where Cotabby's local AI autocomplete works on macOS, including native apps, browsers, and Electron editors, plus intentional exclusions and fixes.";
-const DATE = "2026-06-21";
+const PUBLISHED = "2026-06-21";
+const MODIFIED = "2026-07-10";
 
 export const dynamic = "force-static";
 export const metadata: Metadata = pageMeta({
   title: TITLE,
   description: DESCRIPTION,
   path: PATH,
-  publishedTime: DATE,
-  modifiedTime: DATE,
+  publishedTime: PUBLISHED,
+  modifiedTime: MODIFIED,
 });
 
 const APP_GROUPS = [
   {
     group: "Native macOS apps",
     examples: "Mail, Notes, Messages, TextEdit",
-    behavior: "Best compatibility with standard editable text fields",
+    status: "Best supported",
+    behavior: "Standard AppKit and SwiftUI fields usually expose text and caret geometry directly.",
   },
   {
     group: "Browsers",
     examples: "Safari, Chrome, Arc, Firefox",
-    behavior: "Works in standard fields; complex web editors can vary by site",
+    status: "Varies by website",
+    behavior: "Normal inputs work most reliably; rich-text and canvas editors can expose less geometry.",
   },
   {
     group: "Electron apps",
     examples: "Slack, Discord, Notion, Linear, Obsidian",
-    behavior: "Generally supported when the editor exposes accessibility text",
+    status: "Generally supported",
+    behavior: "Works when the embedded editor exposes its text and selection through macOS Accessibility.",
   },
   {
     group: "Office and email",
     examples: "Outlook, Gmail, Google Docs",
-    behavior: "Supported, with browser-editor differences possible",
+    status: "Editor-dependent",
+    behavior: "Native and standard browser fields work; document canvases and custom editors can vary.",
   },
   {
-    group: "Protected or command input",
-    examples: "Password fields, terminals",
-    behavior: "Intentionally disabled",
+    group: "Code editors",
+    examples: "VS Code, Cursor",
+    status: "Surface-dependent",
+    behavior: "Editor and chat fields can suggest; integrated terminals are off by default.",
+  },
+  {
+    group: "Secure input",
+    examples: "Passwords, passcodes, card fields",
+    status: "Intentionally excluded",
+    behavior: "Cotabby declines fields that macOS or its safety checks identify as sensitive.",
+  },
+  {
+    group: "Standalone terminals",
+    examples: "Terminal, iTerm2, Ghostty",
+    status: "Intentionally excluded",
+    behavior: "Shell completion and command shortcuts take priority over autocomplete.",
   },
 ] as const;
 
@@ -59,11 +77,11 @@ export default function MacAppCompatibilityPage() {
       eyebrow="Compatibility reference"
       title="where Cotabby autocomplete works on macOS"
       description="Cotabby works through the macOS accessibility system rather than an extension for each app. Standard text fields are the most reliable; custom web editors can expose different behavior."
-      updatedAt="June 21, 2026"
-      updatedAtIso={DATE}
-      readingTime="6 minute read"
+      updatedAt="July 10, 2026"
+      updatedAtIso={MODIFIED}
+      readingTime="8 minute read"
     >
-      <ArticleJsonLd path={PATH} headline={TITLE} description={DESCRIPTION} datePublished={DATE} dateModified={DATE} />
+      <ArticleJsonLd path={PATH} headline={TITLE} description={DESCRIPTION} datePublished={PUBLISHED} dateModified={MODIFIED} />
 
       <ArticleSection id="summary" title="compatibility at a glance">
         <KeyTakeaway>
@@ -72,13 +90,14 @@ export default function MacAppCompatibilityPage() {
           stays out of password fields and terminals.
         </KeyTakeaway>
         <div className="overflow-x-auto border-y-2 border-line">
-          <table className="w-full min-w-[44rem] text-left text-sm sm:text-base">
-            <thead className="bg-surface-3 text-ink"><tr><th className="px-4 py-4">App type</th><th className="px-4 py-4">Examples</th><th className="px-4 py-4">Expected behavior</th></tr></thead>
+          <table className="w-full min-w-[56rem] text-left text-sm sm:text-base">
+            <thead className="bg-surface-3 text-ink"><tr><th className="px-4 py-4">App type</th><th className="px-4 py-4">Examples</th><th className="px-4 py-4">Status</th><th className="px-4 py-4">Expected behavior</th></tr></thead>
             <tbody className="divide-y divide-line-soft">
               {APP_GROUPS.map((row) => (
                 <tr key={row.group} className="align-top">
                   <th className="px-4 py-4 font-bold text-ink">{row.group}</th>
                   <td className="px-4 py-4">{row.examples}</td>
+                  <td className="px-4 py-4 font-semibold text-ink">{row.status}</td>
                   <td className="px-4 py-4">{row.behavior}</td>
                 </tr>
               ))}
@@ -86,8 +105,22 @@ export default function MacAppCompatibilityPage() {
           </table>
         </div>
         <p className="text-sm text-subtle">
-          This is a behavior reference, not a guarantee that every release of
-          every third-party editor exposes identical accessibility data.
+          Status describes field behavior in the public release, not certification
+          of every version of each third-party app. Report exact app and editor
+          versions when behavior differs.
+        </p>
+      </ArticleSection>
+
+      <ArticleSection id="display" title="inline text or a popup card">
+        <p>
+          Cotabby&apos;s Automatic display mode uses inline ghost text when the app
+          exposes reliable caret geometry. When geometry is estimated or unstable,
+          a popup card near the field can be the safer presentation.
+        </p>
+        <p>
+          A popup therefore does not mean the field is unsupported. Open Settings
+          → Appearance → Suggestion Display to compare Automatic, Inline, and Popup
+          for a specific editor.
         </p>
       </ArticleSection>
 
@@ -128,6 +161,11 @@ export default function MacAppCompatibilityPage() {
           is useful for editors with specialized keyboard behavior or for apps
           where you simply do not want automatic suggestions.
         </p>
+        <p>
+          VS Code and Cursor integrated terminals have a separate opt-in setting.
+          Keeping them off does not disable normal editor or chat fields in the
+          same application.
+        </p>
       </ArticleSection>
 
       <ArticleSection id="report" title="report a compatibility issue">
@@ -142,6 +180,10 @@ export default function MacAppCompatibilityPage() {
           {" "}or open a public issue in the{" "}
           <TextLink href="https://github.com/FuJacob/cotabby/issues">GitHub repository</TextLink>.
           For data-flow questions, read the <TextLink href="/security">security page</TextLink>.
+        </p>
+        <p>
+          For symptom-by-symptom checks, use the{" "}
+          <TextLink href="/help/troubleshooting">Cotabby troubleshooting guide</TextLink>.
         </p>
       </ArticleSection>
     </ContentPageShell>

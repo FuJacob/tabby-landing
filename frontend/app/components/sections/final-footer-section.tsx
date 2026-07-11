@@ -20,6 +20,7 @@ import { SupportButton } from "@/app/components/ui/support-button";
 import { TabbyButton } from "@/app/components/ui/tabby-button";
 
 const FOOTER_LINKS = [
+  { label: "Help", href: "/help" },
   { label: "Cotabby vs Cotypist", href: "/cotypist-alternative" },
   { label: "Mac autocomplete guide", href: "/ai-autocomplete-mac" },
   { label: "Compatibility", href: "/mac-app-compatibility" },

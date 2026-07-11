@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { HELP_ARTICLES } from "@/app/lib/help";
 import { SITE_URL } from "@/app/lib/site";
 
 // Real content-change dates so `lastModified` remains consistently accurate.
@@ -69,5 +70,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${SITE_URL}/help`,
+      lastModified: HOME_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    ...HELP_ARTICLES.map((article) => ({
+      url: `${SITE_URL}${article.path}`,
+      lastModified: article.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ];
 }
