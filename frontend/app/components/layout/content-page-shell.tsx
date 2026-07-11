@@ -8,8 +8,8 @@ import { TabbyButton } from "@/app/components/ui/tabby-button";
 import { CREATOR, GITHUB_URL, SUPPORT_EMAIL } from "@/app/lib/site";
 
 const RESOURCE_LINKS = [
+  { href: "/help", label: "Help" },
   { href: "/cotypist-alternative", label: "Cotabby vs Cotypist" },
-  { href: "/ai-autocomplete-mac", label: "AI autocomplete for Mac" },
   { href: "/mac-app-compatibility", label: "App compatibility" },
   { href: "/security", label: "Security" },
 ] as const;
@@ -122,6 +122,7 @@ export function ContentPageShell({
       <footer className="mx-auto mt-10 flex w-full max-w-shell flex-col gap-4 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} Cotabby. AGPL-3.0.</p>
         <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
+          <Link href="/help" className="tabby-link font-semibold">Help</Link>
           <Link href="/privacy" className="tabby-link font-semibold">Privacy</Link>
           <Link href="/terms" className="tabby-link font-semibold">Terms</Link>
           <Link href="/release-notes" className="tabby-link font-semibold">Release notes</Link>

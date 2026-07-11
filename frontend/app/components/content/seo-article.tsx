@@ -9,12 +9,14 @@ export function ArticleJsonLd({
   description,
   datePublished,
   dateModified,
+  breadcrumbParent,
 }: {
   path: string;
   headline: string;
   description: string;
   datePublished: string;
   dateModified: string;
+  breadcrumbParent?: { name: string; path: string };
 }) {
   const url = `${SITE_URL}${path}`;
   return (
@@ -60,9 +62,17 @@ export function ArticleJsonLd({
               name: "Cotabby",
               item: SITE_URL,
             },
+            ...(breadcrumbParent
+              ? [{
+                  "@type": "ListItem",
+                  position: 2,
+                  name: breadcrumbParent.name,
+                  item: `${SITE_URL}${breadcrumbParent.path}`,
+                }]
+              : []),
             {
               "@type": "ListItem",
-              position: 2,
+              position: breadcrumbParent ? 3 : 2,
               name: headline,
               item: url,
             },

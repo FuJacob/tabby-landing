@@ -8,6 +8,7 @@ import { IconTile } from "@/app/components/ui/icon-tile";
 import { SUPPORT_EMAIL } from "@/app/lib/site";
 
 const textLinks = [
+  { href: "/help", label: "help" },
   { href: "/cotypist-alternative", label: "compare" },
   { href: "#how-it-works", label: "how it works" },
   { href: "#privacy", label: "privacy" },
