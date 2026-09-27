@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { formatCompactCount } from "@/app/lib/site";
 
-const FALLBACK = 700;
+const FALLBACK = 1000;
 
 export function GitHubStarLabel({ suffix = "+ GitHub Stars" }: { suffix?: string }) {
   const [stars, setStars] = useState(FALLBACK);
@@ -21,5 +22,5 @@ export function GitHubStarLabel({ suffix = "+ GitHub Stars" }: { suffix?: string
     };
   }, []);
 
-  return <>{stars.toLocaleString()}{suffix}</>;
+  return <>{formatCompactCount(stars)}{suffix}</>;
 }

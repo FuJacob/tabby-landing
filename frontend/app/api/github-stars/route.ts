@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { GITHUB_REPO } from "@/app/lib/site";
 
-const FALLBACK = 700;
+const FALLBACK = 1000;
 const STAR_BUCKET_SIZE = 50;
 const STALE_WHILE_REVALIDATE_SECONDS = 60;
 

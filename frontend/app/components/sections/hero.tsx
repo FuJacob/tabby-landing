@@ -2,7 +2,7 @@
 
 import { m, type Variants } from "framer-motion";
 import Link from "next/link";
-import { DOWNLOAD_COUNT, GITHUB_URL, SUPPORT_URL } from "@/app/lib/site";
+import { DOWNLOAD_COUNT, formatCompactCount, GITHUB_URL, SUPPORT_URL } from "@/app/lib/site";
 import { DownloadButton } from "@/app/components/ui/download-button";
 import { GitHubStarLabel } from "@/app/components/ui/github-star-label";
 import { GitHubVersionLabel } from "@/app/components/ui/github-version-label";
@@ -100,7 +100,7 @@ export function Hero() {
             <span aria-hidden className="text-line">
               ·
             </span>
-            <span>{DOWNLOAD_COUNT.toLocaleString()}+ installs</span>
+            <span>{formatCompactCount(DOWNLOAD_COUNT)}+ installs</span>
             <span aria-hidden className="text-line">
               ·
             </span>
